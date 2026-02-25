@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Get Articles API
+  description: Service responsible for processing PA Radar articles and images
+  version: 1.0.0
+
+servers:
+  - url: https://testing.mediahuis
+
+paths:
+  /pa-radar/process:
+    post:
+      summary: Process PA Radar item
+      description: Receives an itemId and processes article and images
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                itemId:
+                  type: string
+                  example: "12345"
+      responses:
+        '200':
+          description: Successfully processed
+        '500':
+          description: Internal error       
